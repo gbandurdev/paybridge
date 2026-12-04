@@ -1,0 +1,20 @@
+# Dependencies
+/vendor/
+
+# Tool caches
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/.phpstan.cache/
+
+# Local overrides of the .dist configs
+/phpunit.xml
+/phpstan.neon
+/.php-cs-fixer.php
+
+# Library: don't commit the lock file
+/composer.lock
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+/.idea/

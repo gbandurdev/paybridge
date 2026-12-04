@@ -1,0 +1,29 @@
+{
+    "name": "gbandurdev/paybridge",
+    "description": "Framework-agnostic PHP payment library: one API over many providers, with idempotency, retries, circuit breaker and safe webhooks.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+    "php": "^8.4"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": { "PayBridge\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "PayBridge\\Tests\\": "tests/" }
+    },
+    "config": { "sort-packages": true },
+    "minimum-stability": "stable",
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --memory-limit=512M",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "ci": ["@cs", "@stan", "@test"]
+    }
+}
