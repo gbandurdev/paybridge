@@ -37,8 +37,19 @@ final class PaymentStatusTest extends TestCase
         self::assertSame('captured', PaymentStatus::Captured->value);
     }
 
-    public function test_try_from_returns_null_for_unknown_value(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function unknownStatuses(): iterable
     {
-        self::assertNull(PaymentStatus::tryFrom('paid'));
+        yield 'unknown word' => ['unknown'];
+        yield 'wrong case' => ['CAPTURED'];
+        yield 'empty string' => [''];
+    }
+
+    #[DataProvider('unknownStatuses')]
+    public function test_try_from_returns_null_for_unknown_value(string $value): void
+    {
+        self::assertNull(PaymentStatus::tryFrom($value));
     }
 }
