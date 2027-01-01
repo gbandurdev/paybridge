@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PayBridge\Money\Exception;
 
-final class CurrencyMismatch extends \InvalidArgumentException
+use PayBridge\Exception\InvalidRequest;
+
+final class CurrencyMismatch extends InvalidRequest
 {
     public static function between(string $a, string $b): self
     {

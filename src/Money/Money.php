@@ -7,6 +7,7 @@ namespace PayBridge\Money;
 use PayBridge\Money\Exception\AmountOverflow;
 use PayBridge\Money\Exception\CurrencyMismatch;
 use PayBridge\Money\Exception\InvalidAmount;
+use PayBridge\Exception\InvalidRequest;
 
 /**
  * An exact amount of money: an integer number of minor units plus a currency.
@@ -122,13 +123,13 @@ final readonly class Money
         $ratios = array_values($ratios);
 
         if ($ratios === []) {
-            throw new \InvalidArgumentException('At least one ratio is required.');
+            throw new InvalidRequest('At least one ratio is required.');
         }
 
         $total = 0;
         foreach ($ratios as $ratio) {
             if ($ratio < 0) {
-                throw new \InvalidArgumentException('Ratios must not be negative.');
+                throw new InvalidRequest('Ratios must not be negative.');
             }
             if ($total > PHP_INT_MAX - $ratio) {
                 throw AmountOverflow::create();
@@ -137,7 +138,7 @@ final readonly class Money
         }
 
         if ($total === 0) {
-            throw new \InvalidArgumentException('At least one ratio must be greater than zero.');
+            throw new InvalidRequest('At least one ratio must be greater than zero.');
         }
 
         // 1. Every part gets its share, rounded towards zero.

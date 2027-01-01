@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PayBridge\Domain;
 
 use PayBridge\Money\Money;
+use PayBridge\Exception\InvalidRequest;
 
 /**
  * "Please charge this customer." A command, validated on creation.
@@ -48,7 +49,7 @@ final readonly class PaymentRequest
         $isLocalHttp = $scheme === 'http' && in_array($host, ['localhost', '127.0.0.1'], true);
 
         if ($host === '' || (!$isHttps && !$isLocalHttp)) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Return URL must be an absolute https:// URL, got "%s".',
                 $url,
             ));
@@ -63,7 +64,7 @@ final readonly class PaymentRequest
     private static function validMetadata(array $metadata): array
     {
         if (count($metadata) > self::MAX_METADATA_ENTRIES) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Metadata may contain at most %d entries.',
                 self::MAX_METADATA_ENTRIES,
             ));
@@ -72,7 +73,7 @@ final readonly class PaymentRequest
         $clean = [];
         foreach ($metadata as $key => $value) {
             if (!is_string($key) || !is_string($value)) {
-                throw new \InvalidArgumentException('Metadata keys and values must be strings.');
+                throw new InvalidRequest('Metadata keys and values must be strings.');
             }
             $clean[$key] = $value;
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PayBridge\Domain;
 
 use Random\RandomException;
+use PayBridge\Exception\InvalidRequest;
 
 /**
  * A client-chosen key that makes a money-moving request safe to repeat.
@@ -22,7 +23,7 @@ final readonly class IdempotencyKey
     {
         // 1 to 255 printable ASCII characters (0x21 '!' to 0x7E '~'): no spaces, no control chars.
         if (preg_match('/^[\x21-\x7E]{1,' . self::MAX_LENGTH . '}\z/', $key) !== 1) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Idempotency key must be 1-%d printable ASCII characters without spaces (got %d bytes).',
                 self::MAX_LENGTH,
                 strlen($key),

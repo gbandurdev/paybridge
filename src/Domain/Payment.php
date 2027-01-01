@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PayBridge\Domain;
 
 use PayBridge\Money\Money;
+use PayBridge\Exception\InvalidRequest;
 
 /**
  * A snapshot of a payment as the provider sees it. Always internally consistent.
@@ -44,7 +45,7 @@ final readonly class Payment
 
         if (!$this->capturedAmount->currency()->equals($currency)
             || !$this->refundedAmount->currency()->equals($currency)) {
-            throw new \InvalidArgumentException('All payment amounts must use the same currency.');
+            throw new InvalidRequest('All payment amounts must use the same currency.');
         }
     }
 
@@ -52,15 +53,15 @@ final readonly class Payment
     private function assertAmountsInOrder(): void
     {
         if ($this->refundedAmount->isNegative()) {
-            throw new \InvalidArgumentException('Refunded amount must not be negative.');
+            throw new InvalidRequest('Refunded amount must not be negative.');
         }
 
         if ($this->refundedAmount->greaterThan($this->capturedAmount)) {
-            throw new \InvalidArgumentException('Refunded amount must not exceed captured amount.');
+            throw new InvalidRequest('Refunded amount must not exceed captured amount.');
         }
 
         if ($this->capturedAmount->greaterThan($this->amount)) {
-            throw new \InvalidArgumentException('Captured amount must not exceed payment amount.');
+            throw new InvalidRequest('Captured amount must not exceed payment amount.');
         }
     }
 
@@ -81,7 +82,7 @@ final readonly class Payment
         };
 
         if (!$consistent) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Status %s does not match captured %s / refunded %s.',
                 $this->status->name,
                 $captured->toDecimal(),
@@ -95,11 +96,11 @@ final readonly class Payment
         $needsRedirect = $this->status === PaymentStatus::RequiresAction;
 
         if ($needsRedirect && ($this->redirectUrl === null || trim($this->redirectUrl) === '')) {
-            throw new \InvalidArgumentException('A payment that requires action must have a redirect URL.');
+            throw new InvalidRequest('A payment that requires action must have a redirect URL.');
         }
 
         if (!$needsRedirect && $this->redirectUrl !== null) {
-            throw new \InvalidArgumentException('Only a payment that requires action may have a redirect URL.');
+            throw new InvalidRequest('Only a payment that requires action may have a redirect URL.');
         }
     }
 }

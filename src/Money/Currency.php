@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PayBridge\Money;
 
 use PayBridge\Money\Exception\UnknownCurrency;
+use PayBridge\Exception\InvalidRequest;
 
 final readonly class Currency
 {
@@ -29,14 +30,14 @@ final readonly class Currency
     public function __construct(string $code, int $exponent)
     {
         if (preg_match('/^[A-Z]{3}\z/', $code) !== 1) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Currency code must be 3 uppercase letters, got "%s".',
                 $code,
             ));
         }
 
         if ($exponent < 0 || $exponent > 4) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidRequest(sprintf(
                 'Currency exponent must be between 0 and 4, got %d.',
                 $exponent,
             ));
